@@ -1,0 +1,7 @@
+__pycache__/
+*.py[cod]
+*$py.class
+dist/
+*.nvda-addon
+.DS_Store
+Thumbs.db

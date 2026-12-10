@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Official Technical &amp; User Documentation — kTikTok v3.3.0 (Founder: Nguyễn Văn Khang)</title>
+  <style>
+    body { font-family: 'Inter', 'Segoe UI', Arial, sans-serif; line-height: 1.6; color: #1e293b; max-width: 920px; margin: 28px auto; padding: 0 24px; }
+    .hero { background: linear-gradient(135deg, #091d32 0%, #0f2942 62%, #0369a1 100%); color: #ffffff; border-radius: 8px; padding: 20px 24px; margin-bottom: 18px; }
+    .kicker { font-size: 9.5pt; font-weight: 700; text-transform: uppercase; color: #bae6fd; margin-bottom: 4px; }
+    h1 { color: #ffffff; margin: 0 0 8px 0; font-size: 21pt; }
+    .founder-box { background: rgba(255,255,255,0.14); border-left: 4px solid #38bdf8; padding: 9px 13px; border-radius: 5px; margin-top: 10px; font-size: 10.5pt; }
+    h2 { color: #0f2942; border-bottom: 2px solid #0f2942; padding-bottom: 5px; margin-top: 22px; }
+    code, kbd { background: #f3f7fc; border: 1px solid #cbd5e1; border-radius: 4px; padding: 1px 6px; font-family: Consolas, 'DejaVu Sans Mono', monospace; font-size: 10pt; }
+    .cert { display: flex; justify-content: space-between; align-items: center; gap: 18px; margin-top: 18px; padding: 14px 18px; border: 1.5px solid #fecaca; border-left: 5px solid #c81e1e; border-radius: 8px; background: #fffafa; }
+    a { color: #0f2942; }
+  </style>
+</head>
+<body>
+  <div class="hero">
+    <div class="kicker">Official Add-on Documentation — KIT Technology</div>
+    <h1>kTikTok — Professional TikTok Assistant for NVDA</h1>
+    <p style="margin:0;color:#e2e8f0;">Single-key TikTok control, silent 1-video arrow navigation, O(1) zero-focus-jump video detection, 8-layer universal H.264 clean downloader, and forensic personal metadata scrubbing.</p>
+    <div class="founder-box">
+      <strong>Founder &amp; Project Lead: NGUYỄN VĂN KHANG</strong> (KIT Technology)<br>
+      <strong>Official Support Email:</strong> k90421173@gmail.com &nbsp;|&nbsp; <strong>Version:</strong> 3.3.0 &nbsp;|&nbsp; <strong>NVDA:</strong> 2022.1 – 2026.3.2+
+    </div>
+  </div>
+
+  <h2>1. Founder's Vision — Nguyễn Văn Khang</h2>
+  <p>Founded, architected, and directed by <strong>Nguyễn Văn Khang</strong> at <strong>KIT Technology</strong>, <strong>kTikTok</strong> empowers screen-reader users on Windows to experience TikTok App (Microsoft Store / Edge PWA), TikTok Web, and TikTok LIVE Studio effortlessly without speech clutter or manual link copying.</p>
+
+  <h2>2. Core Capabilities in v3.3.0</h2>
+  <ul>
+    <li><strong><code>NVDA + T</code> Add-on Mode &amp; Silent Single-Video Arrows:</strong> Press <kbd>NVDA + T</kbd> inside TikTok to activate single-key control. Arrow keys (<kbd>Down</kbd>/<kbd>Right</kbd>, <kbd>Up</kbd>/<kbd>Left</kbd>) advance strictly 1 video at a time with zero speech chatter so you hear the video audio clearly.</li>
+    <li><strong>O(1) Active Video Detection &amp; 8-Layer Universal H.264 Clean Downloader (<kbd>D</kbd>):</strong> Instantly detects the active on-screen video without opening the Comments panel or stealing focus, resolves clean streams across 8 layers (TikWM, Mobile Aweme API, SSR, Embed v2, LoveTik, auto-updated <a href="https://github.com/yt-dlp/yt-dlp">yt-dlp</a>, duration-verified matcher, and live player capture), validates ISO-BMFF video tracks, normalizes ByteVC1/HEVC to universal <code>H.264</code> MP4 via <a href="https://www.ffmpeg.org/">FFmpeg</a>, and synthesizes Photo Mode slideshows into 1080p <code>.mp4</code> videos.</li>
+    <li><strong>Forensic Personal Data Scrubbing:</strong> Strips H.264/HEVC bitstream <code>SEI</code> tracking NAL units, MP4 <code>udta/meta/uuid/Xtra</code> boxes, <code>mvhd/tkhd/mdhd</code> timestamps, JPEG/PNG/WebP/MP3 tags, Windows NTFS <code>Zone.Identifier</code> streams, and sharer account IDs (<code>u_code</code>, <code>user_id</code>) on <kbd>S</kbd>.</li>
+  </ul>
+
+  <div class="cert">
+    <div>
+      <strong style="color:#c81e1e;font-size:11.5pt;">FOUNDER COPYRIGHT &amp; OFFICIAL SUPPORT</strong>
+      <p style="margin:5px 0;"><strong>Founder &amp; Author:</strong> <strong>NGUYỄN VĂN KHANG</strong> — KIT Technology</p>
+      <p style="margin:0;"><strong>Official Support:</strong> <a href="mailto:k90421173@gmail.com" style="color:#c81e1e;font-weight:700;">k90421173@gmail.com</a></p>
+    </div>
+  </div>
+</body>
+</html>

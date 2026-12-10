@@ -1,0 +1,524 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <title>Tài Liệu Kỹ Thuật &amp; Hướng Dẫn Chính Thức — kTikTok v3.3.0 (Người sáng lập: Nguyễn Văn Khang)</title>
+  <style>
+    :root {
+      --primary: #0f2942;
+      --accent:  #0284c7;
+      --stamp:   #c81e1e;
+      --surface: #f3f7fc;
+      --border:  #cbd5e1;
+      --text:    #1e293b;
+      --muted:   #475569;
+      --bg:      #ffffff;
+    }
+
+    @page {
+      size: A4;
+      margin: 14mm 16.5mm 16mm;
+      background: var(--bg);
+      @bottom-left {
+        content: "kTikTok v3.3.0 — Người sáng lập: Nguyễn Văn Khang (KIT Technology | k90421173@gmail.com)";
+        font-family: 'Inter', 'DejaVu Sans', sans-serif;
+        font-size: 9pt;
+        color: var(--muted);
+      }
+      @bottom-right {
+        content: "Trang " counter(page) " / " counter(pages);
+        font-family: 'Inter', 'DejaVu Sans', sans-serif;
+        font-size: 9pt;
+        white-space: nowrap;
+        color: var(--muted);
+      }
+    }
+    @page :first {
+      @bottom-left { content: none; }
+      @bottom-right { content: none; }
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body { margin: 0; padding: 0; background: transparent; }
+    body {
+      font-family: 'Inter', 'DejaVu Sans', sans-serif;
+      font-size: 11pt;
+      line-height: 1.52;
+      color: var(--text);
+      letter-spacing: normal;
+    }
+    @media screen {
+      html, body { background: var(--bg); }
+      body { max-width: 920px; margin: 0 auto; padding: 32px 40px; }
+    }
+
+    main.document-flow { width: 100%; margin: 0; padding: 0; }
+
+    .hero-header {
+      background: linear-gradient(135deg, #091d32 0%, #0f2942 62%, #0369a1 100%);
+      color: #ffffff;
+      border-radius: 8px;
+      padding: 16px 21px;
+      margin-bottom: 12px;
+      break-inside: avoid;
+    }
+    .hero-kicker {
+      font-size: 9.5pt;
+      font-weight: 700;
+      text-transform: uppercase;
+      color: #bae6fd;
+      margin-bottom: 4px;
+    }
+    h1 {
+      font-family: 'Inter', 'DejaVu Sans', sans-serif;
+      font-size: 21pt;
+      font-weight: 800;
+      line-height: 1.2;
+      margin: 0 0 6px 0;
+      color: #ffffff;
+      letter-spacing: normal;
+    }
+    .hero-subtitle {
+      font-size: 10.5pt;
+      color: #e2e8f0;
+      margin: 0 0 10px 0;
+      line-height: 1.45;
+    }
+    .founder-banner {
+      background: rgba(255, 255, 255, 0.14);
+      border-inline-start: 4px solid #38bdf8;
+      border-radius: 5px;
+      padding: 8px 12px;
+      font-size: 10.5pt;
+      color: #ffffff;
+      line-height: 1.45;
+    }
+    .founder-banner strong {
+      color: #ffffff;
+      font-weight: 800;
+    }
+
+    h2 {
+      font-family: 'Inter', 'DejaVu Sans', sans-serif;
+      font-size: 15pt;
+      font-weight: 700;
+      line-height: 1.3;
+      margin: 14px 0 7px 0;
+      padding-bottom: 4px;
+      border-bottom: 2px solid var(--primary);
+      color: var(--primary);
+      break-after: avoid;
+    }
+    p { margin: 0 0 7px 0; }
+    ul, ol { margin: 0 0 7px 0; padding-inline-start: 20px; }
+    li { margin-bottom: 4px; font-size: 10.5pt; }
+    a { color: var(--primary); text-decoration: underline; text-underline-offset: 2.5px; overflow-wrap: anywhere; }
+    code {
+      font-family: 'DejaVu Sans Mono', monospace;
+      font-size: 10pt;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      padding: 1px 5px;
+      color: #091d32;
+    }
+    kbd {
+      font-family: 'DejaVu Sans Mono', monospace;
+      font-size: 10pt;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      padding: 1px 5px;
+      color: #091d32;
+      white-space: nowrap;
+      display: inline-block;
+    }
+
+    section { margin-bottom: 10px; break-inside: auto; }
+
+    .callout {
+      background: var(--surface);
+      border-inline-start: 4px solid var(--primary);
+      border-radius: 6px;
+      padding: 9px 14px;
+      margin: 9px 0;
+      break-inside: avoid;
+    }
+    .callout-title {
+      font-weight: 700;
+      color: var(--primary);
+      margin-bottom: 3px;
+      font-size: 11pt;
+    }
+
+    .card-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+      margin: 8px 0;
+      break-inside: auto;
+    }
+    .feature-card {
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 9px 12px;
+      background: #ffffff;
+      break-inside: avoid;
+    }
+    .feature-card-title {
+      font-weight: 700;
+      font-size: 10.8pt;
+      color: var(--primary);
+      margin-bottom: 3px;
+    }
+    .feature-card p {
+      font-size: 10.2pt;
+      margin: 0;
+      line-height: 1.45;
+    }
+
+    figure {
+      margin: 9px 0;
+      padding: 8px 11px;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      background: #fafcff;
+      break-inside: avoid;
+    }
+    figcaption {
+      font-size: 9.2pt;
+      color: var(--muted);
+      margin-top: 4px;
+      text-align: center;
+    }
+
+    .step-block {
+      display: flex;
+      gap: 10px;
+      align-items: flex-start;
+      margin: 6px 0;
+      break-inside: avoid;
+    }
+    .step-badge {
+      background: var(--primary);
+      color: #ffffff;
+      font-weight: 700;
+      font-size: 10pt;
+      min-width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      margin-top: 2px;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 8px 0;
+      break-inside: auto;
+    }
+    th, td {
+      text-align: start;
+      padding: 5.5px 8px;
+      font-size: 10pt;
+      vertical-align: top;
+      overflow-wrap: break-word;
+    }
+    th {
+      background: var(--primary);
+      border-bottom: 2px solid var(--primary);
+      font-weight: 700;
+      color: #ffffff;
+    }
+    td { border-bottom: 1px solid var(--border); }
+    tbody tr:nth-child(even) { background: var(--surface); }
+    tr { break-inside: avoid; }
+
+    .support-certification-panel {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 18px;
+      margin-top: 10px;
+      padding: 12px 16px;
+      border: 1.5px solid #fecaca;
+      border-inline-start: 5px solid var(--stamp);
+      border-radius: 8px;
+      background: #fffafa;
+      break-inside: avoid;
+    }
+    .support-details {
+      flex: 1;
+    }
+    .support-title {
+      font-size: 11.5pt;
+      font-weight: 800;
+      color: var(--stamp);
+      margin: 0 0 5px 0;
+    }
+    .email-red {
+      color: var(--stamp);
+      font-weight: 700;
+      text-decoration: underline;
+    }
+    .stamp-box {
+      flex-shrink: 0;
+      width: 148px;
+      text-align: center;
+    }
+  </style>
+</head>
+<body>
+  <main class="document-flow">
+
+    <header class="hero-header">
+      <div class="hero-kicker">Tài Liệu Kỹ Thuật &amp; Hướng Dẫn Sử Dụng Chính Thức — KIT Technology</div>
+      <h1>kTikTok — Trợ Lý TikTok Chuyên Nghiệp Cho NVDA</h1>
+      <p class="hero-subtitle">Giải pháp điều khiển TikTok tốc độ cao bằng phím đơn, nhận diện O(1) tức thì video đang mở không giật tiêu điểm, tải sạch 8 tầng chuẩn H.264 chống màn hình đen và xóa trắng thông tin cá nhân thật cho người khiếm thị.</p>
+      <div class="founder-banner">
+        <strong>Người sáng lập &amp; Chủ nhiệm dự án: NGUYỄN VĂN KHANG</strong> (KIT Technology)<br>
+        <strong>Email trợ giúp chính thức:</strong> k90421173@gmail.com &nbsp;|&nbsp;
+        <strong>Phiên bản:</strong> 3.3.0 &nbsp;|&nbsp;
+        <strong>Tương thích:</strong> NVDA 2022.1 – 2026.3.2+
+      </div>
+    </header>
+
+    <section id="sec-founder-vision">
+      <h2>1. Dấu Ấn Người Sáng Lập Nguyễn Văn Khang &amp; Tầm Nhìn Dự Án</h2>
+      <p><strong>kTikTok</strong> là tiện ích bổ trợ chuyên sâu do <strong>Người sáng lập Nguyễn Văn Khang</strong> (đơn vị phát triển <strong>KIT Technology</strong>) khởi xướng, thiết kế kiến trúc và trực tiếp định hướng trải nghiệm thực chiến cho cộng đồng người khiếm thị sử dụng trình đọc màn hình <a href="https://www.nvaccess.org/">NVDA</a> trên hệ điều hành Windows.</p>
+      <p>Trên phiên bản <strong>3.3.0</strong>, <strong>Người sáng lập Nguyễn Văn Khang</strong> nâng cấp toàn diện lõi nhận diện điểm ảnh <code>O(1) Hit-Test</code> kết hợp đường ống giải mã video sạch <strong>8 tầng</strong> kèm kiểm định chữ ký nhị phân <code>ISO-BMFF</code> và chuẩn hóa hình ảnh <code>H.264</code> tự động, khắc phục triệt để hiện tượng bật nhầm nút bình luận, tải nhầm bài trên luồng Dành cho bạn hoặc lỗi màn hình đen <code>HEVC</code> trên Windows.</p>
+
+      <div class="callout">
+        <div class="callout-title">Triết Lý Thiết Kế Từ Người Sáng Lập Nguyễn Văn Khang</div>
+        <p style="margin:0;">Mọi thao tác phải tức thì, chính xác và giữ nguyên sự tập trung thính giác: nhấn <kbd>NVDA + T</kbd> vào chế độ điều khiển, dùng phím mũi tên chuyển đúng từng video một hoàn toàn im lặng, và nhấn một phím <kbd>D</kbd> để tải ngay tệp MP4 H.264 sắc nét không logo kèm tẩy trắng mọi dấu vết định danh cá nhân.</p>
+      </div>
+
+      <figure>
+        <svg viewBox="0 0 680 156" width="100%" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Sơ đồ kiến trúc nhận diện O(1) và 8 tầng tải sạch chuẩn H.264 xóa thông tin cá nhân do Nguyễn Văn Khang sáng lập">
+          <rect x="8" y="8" width="190" height="60" rx="6" fill="#f3f7fc" stroke="#0f2942" stroke-width="1.6"/>
+          <text x="103" y="28" text-anchor="middle" font-family="Inter, DejaVu Sans, sans-serif" font-size="11" font-weight="700" fill="#0f2942">Chế Độ NVDA + T</text>
+          <text x="103" y="44" text-anchor="middle" font-family="Inter, DejaVu Sans, sans-serif" font-size="9.5" fill="#334155">Mũi tên: 1 Video / 0 Giọng đọc</text>
+          <text x="103" y="59" text-anchor="middle" font-family="Inter, DejaVu Sans, sans-serif" font-size="9.5" fill="#334155">Phím đơn: D, S, L, C, I, X...</text>
+
+          <rect x="8" y="84" width="190" height="60" rx="6" fill="#f3f7fc" stroke="#0284c7" stroke-width="1.6"/>
+          <text x="103" y="104" text-anchor="middle" font-family="Inter, DejaVu Sans, sans-serif" font-size="11" font-weight="700" fill="#0369a1">Định Vị O(1) Hit-Test</text>
+          <text x="103" y="120" text-anchor="middle" font-family="Inter, DejaVu Sans, sans-serif" font-size="9.5" fill="#334155">Bắt trúng ID video đang phát</text>
+          <text x="103" y="135" text-anchor="middle" font-family="Inter, DejaVu Sans, sans-serif" font-size="9.5" fill="#334155">0% Giật tiêu điểm Bình luận</text>
+
+          <line x1="198" y1="38" x2="244" y2="63" stroke="#0f2942" stroke-width="1.8"/>
+          <polygon points="244,63 235,63 239,55" fill="#0f2942"/>
+          <line x1="198" y1="114" x2="244" y2="93" stroke="#0284c7" stroke-width="1.8"/>
+          <polygon points="244,93 239,101 235,93" fill="#0284c7"/>
+
+          <rect x="246" y="32" width="196" height="92" rx="7" fill="#0f2942"/>
+          <text x="344" y="54" text-anchor="middle" font-family="Inter, DejaVu Sans, sans-serif" font-size="11.2" font-weight="700" fill="#ffffff">Lõi Giải Mã 8 Tầng (Phím D)</text>
+          <text x="344" y="72" text-anchor="middle" font-family="Inter, DejaVu Sans, sans-serif" font-size="9.5" fill="#bae6fd">TikWM, Aweme, SSR, Embed, yt-dlp</text>
+          <text x="344" y="88" text-anchor="middle" font-family="Inter, DejaVu Sans, sans-serif" font-size="9.5" fill="#bae6fd">Kiểm định nhị phân chống tệp lỗi</text>
+          <text x="344" y="104" text-anchor="middle" font-family="Inter, DejaVu Sans, sans-serif" font-size="9.5" fill="#bae6fd">Chuẩn hóa H.264 &amp; ghép bộ ảnh</text>
+
+          <line x1="442" y1="78" x2="474" y2="78" stroke="#0f2942" stroke-width="2"/>
+          <polygon points="474,78 466,73 466,83" fill="#0f2942"/>
+
+          <rect x="476" y="32" width="196" height="92" rx="6" fill="#ecfdf5" stroke="#059669" stroke-width="1.8"/>
+          <text x="574" y="54" text-anchor="middle" font-family="Inter, DejaVu Sans, sans-serif" font-size="11.2" font-weight="700" fill="#065f46">MP4 H.264 Sạch Ẩn Danh</text>
+          <text x="574" y="72" text-anchor="middle" font-family="Inter, DejaVu Sans, sans-serif" font-size="9.5" fill="#047857">Xóa SEI H.264/HEVC &amp; udta/Xtra</text>
+          <text x="574" y="88" text-anchor="middle" font-family="Inter, DejaVu Sans, sans-serif" font-size="9.5" fill="#047857">Xóa EXIF/GPS, mvhd &amp; Zone.Id</text>
+          <text x="574" y="104" text-anchor="middle" font-family="Inter, DejaVu Sans, sans-serif" font-size="9.5" font-weight="700" fill="#065f46">Mở mượt 100% trên Windows &amp; Zalo</text>
+        </svg>
+        <figcaption>Hình 1: Kiến trúc nhận diện O(1) và giải mã video H.264 sạch 8 tầng của kTikTok v3.3.0 do Người sáng lập Nguyễn Văn Khang thiết kế.</figcaption>
+      </figure>
+    </section>
+
+    <section id="sec-core-tech">
+      <h2>2. Bốn Đột Phá Cải Thiện Toàn Diện Trên Phiên Bản 3.3.0</h2>
+      <div class="card-grid">
+        <div class="feature-card">
+          <div class="feature-card-title">Nhận Diện O(1) Không Giật Tiêu Điểm</div>
+          <p>Truy xuất thẳng khung phát đang hiển thị trong <code>&lt;15ms</code> qua <code>objectFromPoint</code> và <code>Chrome_RenderWidgetHostHWND</code>, tuyệt đối không bấm nhầm vào nút Bình luận hay lấy nhầm video cũ.</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-card-title">Đường Ống Giải Mã Sạch 8 Tầng</div>
+          <p>Kết hợp TikWM, Mobile Aweme API, SSR, Embed v2, LoveTik, <a href="https://github.com/yt-dlp/yt-dlp">yt-dlp</a> tự cập nhật và bộ khớp thời lượng chính xác, kèm kiểm tra <code>hdlr vide</code> loại bỏ 100% tệp lỗi HTML/âm thanh giả.</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-card-title">Chuẩn Hóa H.264 Chống Màn Hình Đen</div>
+          <p>Tự động chuyển đổi luồng <code>ByteVC1 / HEVC</code> sang chuẩn <code>MP4 H.264 (avc1)</code> bằng <a href="https://www.ffmpeg.org/">FFmpeg</a> giúp video phát rõ nét cả hình lẫn tiếng trên mọi máy Windows, Zalo và trình dựng phim.</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-card-title">Tẩy Trắng Dấu Vết &amp; Cắt Logo Chuẩn</div>
+          <p>Chỉ cắt thẻ đen logo cuối khi có chuyển cảnh + ngắt tiếng thực sự (không cắt nhầm cảnh tối), đồng thời xóa sạch <code>SEI</code>, <code>udta/Xtra</code>, <code>EXIF/GPS</code>, <code>Zone.Identifier</code> và mã <code>u_code</code>.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="sec-shortcuts">
+      <h2>3. Bảng Phím Đơn &amp; Phím Mũi Tên Chuẩn Hóa</h2>
+      <p>Khi đang mở cửa sổ TikTok, nhấn <kbd>NVDA + T</kbd> để vào <strong>Chế độ Add-on kTikTok</strong> (ngoài TikTok, <kbd>NVDA + T</kbd> vẫn đọc tiêu đề cửa sổ chuẩn của NVDA; nhấn lại <kbd>NVDA + T</kbd>, <kbd>Esc</kbd> hoặc chuyển cửa sổ sẽ tự thoát ngay):</p>
+
+      <table>
+        <thead>
+          <tr>
+            <th style="width: 24%;">Phím trong chế độ NVDA+T</th>
+            <th style="width: 26%;">Tổ hợp trực tiếp</th>
+            <th style="width: 50%;">Chức năng thực thi</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><kbd>NVDA + T</kbd> / <kbd>Esc</kbd></td>
+            <td><kbd>NVDA + Alt + T</kbd></td>
+            <td>Bật hoặc thoát Chế độ Add-on kTikTok (tự gỡ phím đơn khi rời cửa sổ TikTok).</td>
+          </tr>
+          <tr>
+            <td><kbd>Xuống</kbd> / <kbd>Phải</kbd> / <kbd>J</kbd></td>
+            <td><kbd>NVDA + Alt + Xuống</kbd></td>
+            <td>Chuyển chính xác sang 1 video kế tiếp (im lặng 100%, không đọc chen ngang video).</td>
+          </tr>
+          <tr>
+            <td><kbd>Lên</kbd> / <kbd>Trái</kbd> / <kbd>U</kbd></td>
+            <td><kbd>NVDA + Alt + Lên</kbd></td>
+            <td>Quay lại chính xác 1 video trước đó (im lặng 100%, tắt mọi tiếng nói tự động).</td>
+          </tr>
+          <tr>
+            <td><kbd>Shift + Phải / Trái</kbd></td>
+            <td>Không dùng</td>
+            <td>Tua tiến / tua lùi video 5 giây hoặc chuyển trang ảnh trong bài ảnh trượt.</td>
+          </tr>
+          <tr>
+            <td><kbd>Space</kbd> hoặc <kbd>K</kbd></td>
+            <td><kbd>NVDA + Alt + Space</kbd></td>
+            <td>Phát hoặc tạm dừng an toàn tại tâm khung hình mà không bấm nhầm liên kết.</td>
+          </tr>
+          <tr>
+            <td><kbd>D</kbd></td>
+            <td><kbd>NVDA + Alt + D</kbd></td>
+            <td>Tải ngay qua 8 tầng giải mã sang MP4 Full HD H.264 sạch logo, ghép bộ ảnh + nhạc &amp; xóa dữ liệu cá nhân.</td>
+          </tr>
+          <tr>
+            <td><kbd>Shift + D</kbd></td>
+            <td><kbd>NVDA + Alt + Shift + D</kbd></td>
+            <td>Mở hộp thoại Tùy chỉnh nâng cao (cắt logo, chuẩn H.264, lịch sử tải, tải hàng loạt liên kết).</td>
+          </tr>
+          <tr>
+            <td><kbd>Z</kbd></td>
+            <td><kbd>NVDA + Alt + K</kbd></td>
+            <td>Đổi nhanh 3 chế độ làm sạch (Mặc định thông minh / Xóa sâu góc Delogo / Cắt viền 4%).</td>
+          </tr>
+          <tr>
+            <td><kbd>S</kbd></td>
+            <td><kbd>NVDA + Alt + S</kbd></td>
+            <td>Nhấn 1 lần chép link ẩn danh sạch mã tài khoản; nhấn 2 lần tải riêng nhạc nền MP3 sạch.</td>
+          </tr>
+          <tr>
+            <td><kbd>W</kbd></td>
+            <td><kbd>NVDA + Alt + W</kbd></td>
+            <td>Mở ngay thư mục lưu tệp sạch vừa tải và chọn sẵn tệp trong Windows Explorer.</td>
+          </tr>
+          <tr>
+            <td><kbd>L</kbd> / <kbd>F</kbd> / <kbd>B</kbd> / <kbd>V</kbd></td>
+            <td><kbd>NVDA + Alt + L/F/B/V</kbd></td>
+            <td>Thả tim (<kbd>L</kbd>), Theo dõi kênh (<kbd>F</kbd>), Lưu yêu thích (<kbd>B</kbd>), Tự động cuộn (<kbd>V</kbd>).</td>
+          </tr>
+          <tr>
+            <td><kbd>I</kbd> / <kbd>X</kbd> / <kbd>0</kbd> / <kbd>T</kbd></td>
+            <td><kbd>NVDA + Alt + I/X/0</kbd></td>
+            <td>Đọc kênh &amp; tương tác (<kbd>I</kbd>), đọc/chép toàn văn mô tả (<kbd>X</kbd>), thời gian phát (<kbd>0</kbd>), tiêu đề (<kbd>T</kbd>).</td>
+          </tr>
+          <tr>
+            <td><kbd>]</kbd>, <kbd>=</kbd> / <kbd>[</kbd>, <kbd>-</kbd> / <kbd>M</kbd></td>
+            <td><kbd>NVDA + Alt + =/-/M</kbd></td>
+            <td>Tăng (+10%), giảm (-10%) hoặc tắt/bật âm lượng riêng của TikTok (giữ nguyên tiếng NVDA).</td>
+          </tr>
+          <tr>
+            <td><kbd>C</kbd> / <kbd>R</kbd> / <kbd>A</kbd></td>
+            <td><kbd>NVDA + Alt + C/R/A</kbd></td>
+            <td>Vào ô bình luận (<kbd>C</kbd>), đọc 3 bình luận mới / mở quản lý (<kbd>R</kbd>), tự đọc Live (<kbd>A</kbd>).</td>
+          </tr>
+          <tr>
+            <td><kbd>O</kbd> / <kbd>P</kbd> / <kbd>Q</kbd></td>
+            <td><kbd>NVDA + Alt + O/P/Q</kbd></td>
+            <td>Chọn tai nghe riêng (<kbd>O</kbd>), bật/tắt âm NVDA riêng tư khi Live (<kbd>P</kbd>), im lặng NVDA (<kbd>Q</kbd>).</td>
+          </tr>
+          <tr>
+            <td><kbd>1..9</kbd>, <kbd>G</kbd>, <kbd>E</kbd>, <kbd>H</kbd></td>
+            <td><kbd>NVDA + Alt + 1..9/G/E/H</kbd></td>
+            <td>Chuyển nhanh 9 mục chính (<kbd>1..9</kbd>), Tìm kiếm (<kbd>G</kbd>), Cây phần tử (<kbd>E</kbd>), Trợ giúp (<kbd>H</kbd>).</td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section id="sec-workflow">
+      <h2>4. Quy Trình Cài Đặt &amp; Vận Hành Nhanh</h2>
+
+      <div class="step-block">
+        <span class="step-badge">1</span>
+        <div><strong>Cài đặt tiện ích:</strong> Giải nén gói phát hành và chạy tệp <code>Cai_Dat_Nhanh_kTikTok.bat</code> (hoặc mở trực tiếp <code>kTikTok-3.3.0.nvda-addon</code>), xác nhận cài đặt đè lên bản cũ và khởi động lại NVDA.</div>
+      </div>
+      <div class="step-block">
+        <span class="step-badge">2</span>
+        <div><strong>Kích hoạt chế độ điều khiển:</strong> Mở ứng dụng TikTok (Microsoft Store / Edge PWA) hoặc trang web TikTok, nhấn <kbd>NVDA + T</kbd> rồi dùng các phím mũi tên lướt từng video một hoàn toàn yên tĩnh.</div>
+      </div>
+      <div class="step-block">
+        <span class="step-badge">3</span>
+        <div><strong>Tải video H.264 sạch &amp; xóa dấu vết cá nhân:</strong> Đứng tại bất kỳ video hay bộ ảnh nào và nhấn phím <kbd>D</kbd>. Hệ thống tự nhận diện tức thì video trên màn hình và xuất tệp MP4 H.264 sạch không logo.</div>
+      </div>
+      <div class="step-block">
+        <span class="step-badge">4</span>
+        <div><strong>Kiểm tra &amp; tùy biến chuyên sâu:</strong> Nhấn phím <kbd>W</kbd> để mở ngay tệp sạch trong thư mục <code>Downloads\kTikTok_Clean</code>, hoặc nhấn <kbd>NVDA + Ctrl + G</kbd> chọn mục <strong>kTikTok</strong> để tinh chỉnh nâng cao.</div>
+      </div>
+    </section>
+
+    <section id="sec-founder-certification">
+      <h2>5. Nguồn Tham Chiếu Kỹ Thuật &amp; Chứng Nhận Bản Quyền Sáng Lập</h2>
+      <ul>
+        <li><strong>NV Access — NVDA Add-on Development Guide:</strong> <a href="https://download.nvaccess.org/documentation/developerGuide.html">https://download.nvaccess.org/documentation/developerGuide.html</a></li>
+        <li><strong>FFmpeg H.264 Encoding &amp; Bitstream Filters (SEI Removal):</strong> <a href="https://ffmpeg.org/ffmpeg-bitstream-filters.html">https://ffmpeg.org/ffmpeg-bitstream-filters.html</a></li>
+        <li><strong>yt-dlp Media Stream Extractor &amp; PyPI imageio-ffmpeg:</strong> <a href="https://github.com/yt-dlp/yt-dlp">https://github.com/yt-dlp/yt-dlp</a> &nbsp;|&nbsp; <a href="https://pypi.org/project/imageio-ffmpeg/">https://pypi.org/project/imageio-ffmpeg/</a></li>
+      </ul>
+
+      <div class="support-certification-panel">
+        <div class="support-details">
+          <div class="support-title">CHỨNG NHẬN BẢN QUYỀN SÁNG LẬP &amp; KÊNH TRỢ GIÚP CHÍNH THỨC</div>
+          <p style="margin-bottom: 5px;">Sản phẩm <strong>kTikTok</strong> được sáng lập, nghiên cứu và phát triển độc quyền nhằm phục vụ cộng đồng người khiếm thị Việt Nam và quốc tế. Mọi yêu cầu hỗ trợ kỹ thuật hoặc góp ý nâng cấp xin liên hệ trực tiếp:</p>
+          <p style="margin-bottom: 3px;"><strong>Người sáng lập &amp; Chủ nhiệm dự án:</strong> <strong>NGUYỄN VĂN KHANG</strong></p>
+          <p style="margin-bottom: 3px;"><strong>Đơn vị phát triển:</strong> KIT Technology</p>
+          <p style="margin: 0;"><strong>Email trợ giúp chính thức:</strong> <a class="email-red" href="mailto:k90421173@gmail.com">k90421173@gmail.com</a></p>
+        </div>
+
+        <div class="stamp-box">
+          <svg viewBox="0 0 160 160" width="138" height="138" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Con dấu đỏ chứng nhận Người sáng lập Nguyễn Văn Khang — KIT Technology">
+            <defs>
+              <path id="topArcK" d="M 24,80 A 56,56 0 1,1 136,80" />
+              <path id="botArcK" d="M 20,83 A 60,60 0 0,0 140,83" />
+            </defs>
+            <g transform="rotate(-7 80 80)" opacity="0.94">
+              <circle cx="80" cy="80" r="73" fill="rgba(200,30,30,0.04)" stroke="#c81e1e" stroke-width="3.6"/>
+              <circle cx="80" cy="80" r="67" fill="none" stroke="#c81e1e" stroke-width="1.2"/>
+              <circle cx="80" cy="80" r="44" fill="none" stroke="#c81e1e" stroke-width="1.5" stroke-dasharray="3,2"/>
+
+              <text font-family="Inter, DejaVu Sans, sans-serif" font-size="8.2" font-weight="800" fill="#c81e1e">
+                <textPath href="#topArcK" startOffset="50%" text-anchor="middle">KTIKTOK - KIT TECHNOLOGY</textPath>
+              </text>
+              <text font-family="Inter, DejaVu Sans, sans-serif" font-size="8.1" font-weight="800" fill="#c81e1e">
+                <textPath href="#botArcK" startOffset="50%" text-anchor="middle">BẢN QUYỀN SÁNG LẬP</textPath>
+              </text>
+
+              <rect x="16" y="65" width="128" height="30" rx="3" fill="#fffafa" stroke="#c81e1e" stroke-width="1.9"/>
+              <text x="80" y="76.5" text-anchor="middle" font-family="Inter, DejaVu Sans, sans-serif" font-size="7.6" font-weight="700" fill="#c81e1e">NGƯỜI SÁNG LẬP</text>
+              <text x="80" y="90" text-anchor="middle" font-family="Inter, DejaVu Sans, sans-serif" font-size="9.8" font-weight="800" fill="#c81e1e">NGUYỄN VĂN KHANG</text>
+
+              <polygon points="80,45 82.3,51.4 89.1,51.4 83.6,55.4 85.7,61.8 80,57.8 74.3,61.8 76.4,55.4 70.9,51.4 77.7,51.4" fill="#c81e1e"/>
+              <text x="80" y="108" text-anchor="middle" font-family="DejaVu Sans Mono, monospace" font-size="6.8" font-weight="700" fill="#c81e1e">OFFICIAL VERIFIED</text>
+            </g>
+          </svg>
+        </div>
+      </div>
+    </section>
+
+  </main>
+</body>
+</html>
